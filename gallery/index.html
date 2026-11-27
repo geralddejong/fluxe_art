@@ -25,8 +25,8 @@
     <!-- config for our rust wasm binary. go to https://trunkrs.dev/assets/#rust for more customization -->
     
 <script type="module">
-import init, * as bindings from '/gallery/tensegrity_lab-1ea3245d2bae0ef4.js';
-const wasm = await init({ module_or_path: '/gallery/tensegrity_lab-1ea3245d2bae0ef4_bg.wasm' });
+import init, * as bindings from '/gallery/tensegrity_lab-52e96760de11650b.js';
+const wasm = await init({ module_or_path: '/gallery/tensegrity_lab-52e96760de11650b_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -39,13 +39,13 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     <base href="/gallery/" />
 
     <link rel="icon" href="/gallery/favicon-a7706944730e9ead.svg" integrity="sha384-zAilftyQw22mOeFEAI4w0e7/jyv6fNxIj6gkmhIcW1FvlpsX9BOfX6X8BMgwjBrb"/>
-    <link rel="stylesheet" href="/gallery/style-b32e4dbb944a4cf5.css" integrity="sha384-+mEHrKKW9mcMLTJys3vHQMl+sj0fzd6CU5uhaP8iIUylDaLoBHZCK6JrhUrrfW7y"/>
+    <link rel="stylesheet" href="/gallery/style-c5f81f83f73d85ec.css" integrity="sha384-n79lVmMF9XMxtUtHgjUWAdSm4S4UgToN7e5RVXK1uwy61gH3MYgbtRu/pbym9jtZ"/>
     
     
     
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="white">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#404040">
-<link rel="modulepreload" href="/gallery/tensegrity_lab-1ea3245d2bae0ef4.js" crossorigin="anonymous"><link rel="preload" href="/gallery/tensegrity_lab-1ea3245d2bae0ef4_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/gallery/tensegrity_lab-52e96760de11650b.js" crossorigin="anonymous"><link rel="preload" href="/gallery/tensegrity_lab-52e96760de11650b_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm"></head>
 <body>
 <div id="loading-screen">
     <span class="loader"></span>

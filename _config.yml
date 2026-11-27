@@ -6,8 +6,6 @@ email: gerald@fluxe.art
 author: Gerald de Jong
 lang: en
 
-# External lab linked from nav
-lab_url: /lab/
 
 # GoatCounter analytics (production only)
 goatcounter_code: fluxe-art

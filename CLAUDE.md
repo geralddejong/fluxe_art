@@ -4,14 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-The source of **fluxe.art** — a Jekyll site about tensegrity (push-and-pull structures), deployed via GitHub Pages from the `master` branch. `CNAME` pins the custom domain. No CI workflows; GH Pages builds automatically on push.
+The source of **fluxe.art** — a Jekyll site about tensegrity (push-and-pull structures), deployed via GitHub Pages from the `main` branch. `CNAME` pins the custom domain. No CI workflows; GH Pages builds automatically on push.
 
 The site has two coexisting things in the same repo:
 
 1. **Jekyll site** — top-level `*.md` pages, `_posts/`, `_layouts/`, `_includes/`. Driven by `_config.yml` (theme `jekyll-theme-midnight`, plugin `jekyll-feed`).
-2. **Pre-built app shipped as a static asset:**
-   - `/lab/` — Rust + WGPU + WASM physics sandbox (~5.2 MB WASM).
-   This is a **build artifact checked into the repo**. Do not try to rebuild it here — it has no source in this repo. To update it, regenerate from the upstream project and copy the dist output in.
+2. **The gallery, a pre-built app, is the front page:** `index.html` at the root and its files in `gallery/` (Rust + WGPU + WASM, ~5 MB), the tensegrity pieces swaying in a room you walk through. If the browser can't run it, or it fails to start, it sends the visitor to the home page, `home.html` (`/home/`). Its About Fluxe button goes there too. This is a **build artifact checked into the repo**. Do not try to rebuild it here — it has no source in this repo. It is deployed from tensegrity-lab with `scripts/deploy-gallery.sh`, which builds it and mirrors it in. (It replaced the `/lab/` physics sandbox in November 2026.)
 
 (A `/fluxe/` folder of standalone HTML design mockups existed until August 2026; the design was migrated into the Jekyll site proper and the folder was deleted.)
 

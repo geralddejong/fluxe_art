@@ -287,10 +287,6 @@ if (!('encodeInto' in cachedTextEncoder)) {
 
 let WASM_VECTOR_LEN = 0;
 
-function wasm_bindgen__convert__closures_____invoke__hdc7c6f540a2e01d0(arg0, arg1, arg2) {
-    wasm.wasm_bindgen__convert__closures_____invoke__hdc7c6f540a2e01d0(arg0, arg1, arg2);
-}
-
 function wasm_bindgen__convert__closures_____invoke__h272a7d5ee1130dcd(arg0, arg1, arg2) {
     wasm.wasm_bindgen__convert__closures_____invoke__h272a7d5ee1130dcd(arg0, arg1, arg2);
 }
@@ -299,12 +295,16 @@ function wasm_bindgen__convert__closures_____invoke__h6b5a52b05f544d82(arg0, arg
     wasm.wasm_bindgen__convert__closures_____invoke__h6b5a52b05f544d82(arg0, arg1, arg2, arg3);
 }
 
-function wasm_bindgen__convert__closures_____invoke__h6a687b3bad1dd1bd(arg0, arg1) {
-    wasm.wasm_bindgen__convert__closures_____invoke__h6a687b3bad1dd1bd(arg0, arg1);
+function wasm_bindgen__convert__closures_____invoke__hdc7c6f540a2e01d0(arg0, arg1, arg2) {
+    wasm.wasm_bindgen__convert__closures_____invoke__hdc7c6f540a2e01d0(arg0, arg1, arg2);
 }
 
 function wasm_bindgen__convert__closures_____invoke__h9213ca5130a53cbf(arg0, arg1, arg2) {
     wasm.wasm_bindgen__convert__closures_____invoke__h9213ca5130a53cbf(arg0, arg1, arg2);
+}
+
+function wasm_bindgen__convert__closures_____invoke__h6a687b3bad1dd1bd(arg0, arg1) {
+    wasm.wasm_bindgen__convert__closures_____invoke__h6a687b3bad1dd1bd(arg0, arg1);
 }
 
 const __wbindgen_enum_GpuAddressMode = ["clamp-to-edge", "repeat", "mirror-repeat"];

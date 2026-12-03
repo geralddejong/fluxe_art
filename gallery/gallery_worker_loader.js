@@ -1,0 +1,1 @@
+importScripts("./gallery_worker.js");wasm_bindgen("./gallery_worker_bg.wasm");

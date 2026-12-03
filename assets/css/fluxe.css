@@ -399,6 +399,11 @@ hr.divider {
   opacity: 0;
   animation: fadeUp 0.9s 0.95s ease both;
 }
+.hero-gallery {
+  margin-top: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 1.2s ease both;
+}
 .hero-tag {
   font-family: var(--font-body);
   font-size: 0.75rem;

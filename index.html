@@ -1,97 +1,170 @@
-<!DOCTYPE html>
-<html lang="en">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+---
+layout: default
+title: Fluxe — Tensegrity sculpture by Gerald de Jong
+description: Tensegrity sculpture by Gerald de Jong. Steel, cable, tension, balance. An invitation to look closer.
+---
 
-<!-- Disable zooming: -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<!-- ── HERO ── -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-bg" role="img" aria-label="Tensegrity sculpture illuminated at a festival"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Tensegrity sculpture</p>
+    <h1 class="hero-name">FLUXE</h1>
+    <p class="hero-by">by Gerald de Jong</p>
+    <div class="hero-tags" aria-label="Materials">
+      <span class="hero-tag">Steel</span>
+      <span class="hero-tag">Cable</span>
+      <span class="hero-tag">Tension</span>
+      <span class="hero-tag">Balance</span>
+    </div>
+    <a href="{{ '/gallery/' | relative_url }}" class="btn btn--accent hero-gallery">Walk through the gallery &rarr;</a>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
 
-<head>
-    <title>Fluxe — a gallery of tensegrity sculpture</title>
-    <meta name="description" content="Tensegrity sculpture by Gerald de Jong, swaying in a gallery you can walk through.">
-    <script>
-        // Without what the gallery needs, or if it fails to start, the
-        // visitor goes to the home page instead.
-        var HOME = '/home/';
-        function goHome() { location.replace(HOME); }
-        var canRun = typeof WebAssembly === 'object' &&
-            (!!navigator.gpu || !!document.createElement('canvas').getContext('webgl2'));
-        if (!canRun) goHome();
-        window.addEventListener('error', function (event) {
-            // winit throws this on purpose; it isn't a failure.
-            if (!String(event.message).includes('exceptions for control flow')) goHome();
-        });
-    </script>
+<!-- ── STORY ── -->
+<div class="story-bg">
+  <div class="section section--full story-bg">
+    <div class="section-inner">
+      <div class="story-grid">
 
-    <!-- config for our rust wasm binary. go to https://trunkrs.dev/assets/#rust for more customization -->
-    
-<script type="module">
-import init, * as bindings from '/gallery/tensegrity_lab-b58098af12c816d5.js';
-const wasm = await init({ module_or_path: '/gallery/tensegrity_lab-b58098af12c816d5_bg.wasm' });
+        <div class="story-left">
+          <span class="section-label">The story</span>
+          <h2 class="section-title">Building.<br>Breaking.<br><em>Rebuilding.</em></h2>
+          <a href="{{ '/about/' | relative_url }}" class="btn btn-inline">Full story &rarr;</a>
+        </div>
 
+        <div class="story-right">
+          <p class="lead">I am a software developer at heart before I was an artist. The instinct never left me, it just found new materials: steel, cable and tension.</p>
+          <p>In the 90's, I stood in front of a Kenneth Snelson sculpture and felt something shift. I got curious. I got ambitious. The will to build something massive and inspiring became the core for me. Something that will make people stop and ask: <strong>How is that even possible?</strong></p>
+          <p>Life intervened. Family came first. But now my children are grown, and I'm raising something new.</p>
+          <p><strong>This is Fluxe. An invitation. Not finished, just growing.</strong></p>
 
-window.wasmBindings = bindings;
+          <div class="tensegrity-box">
+            <h3>What is Tensegrity?</h3>
+            <p>Tensegrity (tension + integrity) is a structural principle based on only push and pull — continuous tension and floating compression. No rigid connections. No glue. No welds holding it upright. Just balance.</p>
+            <p>Invented artistically by Kenneth Snelson in the 1960s and later named by Buckminster Fuller, tensegrity appears throughout biology, as shown by Tom Flemons. It's a system where every part supports the whole through pure interplay of forces.</p>
+            <p>So I took the idea and put my own twist to it.</p>
+          </div>
+        </div>
 
-
-dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
-
-</script>
-    <!-- this is the base url relative to which other urls will be constructed. trunk will insert this from the public-url option -->
-    <base href="/gallery/" />
-
-    <link rel="icon" href="/gallery/favicon-a7706944730e9ead.svg" integrity="sha384-zAilftyQw22mOeFEAI4w0e7/jyv6fNxIj6gkmhIcW1FvlpsX9BOfX6X8BMgwjBrb"/>
-    <link rel="stylesheet" href="/gallery/style-c5f81f83f73d85ec.css" integrity="sha384-n79lVmMF9XMxtUtHgjUWAdSm4S4UgToN7e5RVXK1uwy61gH3MYgbtRu/pbym9jtZ"/>
-    
-    
-    
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="white">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#404040">
-<link rel="modulepreload" href="/gallery/tensegrity_lab-b58098af12c816d5.js" crossorigin="anonymous"><link rel="preload" href="/gallery/tensegrity_lab-b58098af12c816d5_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm"></head>
-<body>
-<div id="loading-screen">
-    <span class="loader"></span>
-    <div class="app-title">Fluxe</div>
-    <div class="loading-text">Loading the gallery...</div>
+      </div>
+    </div>
+  </div>
 </div>
-<script>
-    // Check for dark mode preference
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.getElementById('loading-screen').classList.add('dark-theme');
-    }
 
-    // Hide loading screen when the application is ready
-    window.addEventListener('load', function () {
-        // This will hide the loading screen when all resources (including WASM) are loaded
-        const canvas = document.getElementById('canvas');
-        const loadingScreen = document.getElementById('loading-screen');
+<hr class="divider" />
 
-        // Function to check if the application has started rendering
-        function checkCanvas() {
-            // Check if canvas has content (you may need to adjust this logic based on your app)
-            if (canvas.width > 0 && canvas.height > 0 &&
-                (canvas.getContext('webgpu') || canvas.getContext('webgl2'))) {
-                // App has started, fade out loading screen and fade in canvas
-                loadingScreen.style.opacity = '0';
-                canvas.classList.add('loaded');
+<!-- ── UPCOMING EVENTS ── -->
+<section class="section" id="events" aria-labelledby="events-heading">
+  <span class="section-label">Find the work</span>
+  <h2 class="section-title" id="events-heading">This year's<br><em>appearances</em></h2>
 
-                // Remove loading screen after transition
-                setTimeout(function () {
-                    loadingScreen.style.display = 'none';
-                }, 500);
-            } else {
-                // Check again after a short delay
-                setTimeout(checkCanvas, 100);
-            }
-        }
+  <div class="events-grid">
 
-        // Start checking if canvas is ready
-        setTimeout(checkCanvas, 500);
+    <a class="event-card" href="https://wildeweide.nl/en/" target="_blank" rel="noopener" aria-label="Wilde Weide festival — opens official site in a new tab">
+      <span class="event-num" aria-hidden="true">01</span>
+      <span class="event-arrow" aria-hidden="true">&#8599;</span>
+      <h3 class="event-name">Wilde Weide</h3>
+      <p class="event-detail">
+        <span class="highlight">2&ndash;6 July 2026</span><br>
+        Netl de Wildste Tuin<br>
+        Kraggenburg, NL
+      </p>
+      <span class="event-badge">Visit site &#8599;</span>
+    </a>
 
-        // Not started in this long: it won't, here.
-        setTimeout(function () {
-            if (loadingScreen.style.display !== 'none') goHome();
-        }, 30000);
-    });
-</script>
-<canvas id="canvas"></canvas>
-</body>
-</html>
+    <a class="event-card" href="https://wildeburg.nl/en/" target="_blank" rel="noopener" aria-label="Wildeburg festival — opens official site in a new tab">
+      <span class="event-num" aria-hidden="true">02</span>
+      <span class="event-arrow" aria-hidden="true">&#8599;</span>
+      <h3 class="event-name">Wildeburg</h3>
+      <p class="event-detail">
+        <span class="highlight">9&ndash;13 July 2026</span><br>
+        Netl de Wildste Tuin<br>
+        Kraggenburg, NL
+      </p>
+      <span class="event-badge">Visit site &#8599;</span>
+    </a>
+
+    <a class="event-card" href="https://intothewoods.nl/en/ade" target="_blank" rel="noopener" aria-label="Into the Woods ADE — opens official site in a new tab">
+      <span class="event-num" aria-hidden="true">03</span>
+      <span class="event-arrow" aria-hidden="true">&#8599;</span>
+      <h3 class="event-name">Into the Woods ADE</h3>
+      <p class="event-detail">
+        <span class="highlight">23&ndash;24 October 2026</span><br>
+        NDSM Wharf<br>
+        Amsterdam, NL
+      </p>
+      <span class="event-badge">Visit site &#8599;</span>
+    </a>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── WORKS SHOWCASE (3 most recent posts) ── -->
+<div class="works-bg">
+  <section class="section section--full works-bg" id="works" aria-labelledby="works-heading">
+    <div class="section-inner">
+
+      <div class="works-header">
+        <div>
+          <span class="section-label">Recent work</span>
+          <h2 class="section-title" id="works-heading">The works</h2>
+        </div>
+      </div>
+
+      <div class="home-works-grid">
+        {% assign featured_slugs = "open-claw|de-twips|glass" | split: "|" %}
+        {% for slug in featured_slugs %}
+          {% assign post = site.posts | where: "slug", slug | first %}
+          {% if post %}
+          <a class="work-card" href="{{ post.url | relative_url }}" aria-label="View {{ post.title | escape }}, {{ post.date | date: '%Y' }}">
+            <div class="work-thumb">
+              {% if post.featured_image %}
+                <img src="{{ post.featured_image | relative_url }}" alt="{{ post.title | escape }}" loading="lazy" />
+              {% else %}
+                <div class="thumb-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#5bafd6" stroke-width="1" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="12" y1="3" x2="12" y2="21"/>
+                    <line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/>
+                    <line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/>
+                  </svg>
+                </div>
+              {% endif %}
+            </div>
+            <div class="work-info">
+              <h3 class="work-title">{{ post.title }}</h3>
+              <p class="work-year">{{ post.date | date: '%Y' }}</p>
+              <p class="work-link-hint">View project &rarr;</p>
+            </div>
+          </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="works-cta-wrap">
+        <a href="{{ '/works/' | relative_url }}" class="btn btn--accent btn--large">View all works &rarr;</a>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ── CONTACT NUDGE ── -->
+<section class="section" id="contact-nudge" aria-labelledby="contact-heading">
+  <div style="max-width: 640px;">
+    <span class="section-label">Get in touch</span>
+    <h2 class="section-title" id="contact-heading">Curious about tensegrity<br><em>or the code behind it?</em></h2>
+    <p style="font-size:1.05rem; color: var(--text-secondary); line-height: 1.85; margin-bottom: 0.5rem;">
+      Whether you're interested in acquiring a sculpture, want to learn more about the process, or have questions about the structural or coding principles behind the work — reach out. Every conversation about these structures is a good one.
+    </p>
+    <a href="{{ '/contact/' | relative_url }}" class="btn btn--accent btn-inline">Start the conversation &rarr;</a>
+  </div>
+</section>
